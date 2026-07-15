@@ -25,8 +25,9 @@ SECRET_KEY = 'django-insecure-6huiv95%cot*+df+fkb-vbx^&-3r&4ck-=3qwew$i#=-qj5w&+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
 
+
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 
 # Application definition
 
@@ -70,6 +71,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'storefront.wsgi.application'
 
+MONGODB_URI = 'mongodb+srv://mouzam-ali:DVR0KvYjE2IzaZlH@cluster0.amh3eaj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster'
+MONGODB_NAME = 'storefront_db'
+MONGODB_PRODUCTS_COLLECTION = 'products'
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases

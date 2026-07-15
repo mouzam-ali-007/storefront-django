@@ -1,0 +1,2 @@
+MONGODB_NAME = 'storefront_db'
+MONGODB_PRODUCTS_COLLECTION = 'products'

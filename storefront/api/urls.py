@@ -1,8 +1,9 @@
 from django.urls import path
 
-from .view import ItemsView
+from .views import product_detail, product_list
 
 
 urlpatterns = [
-    path('items/', ItemsView.as_view(), name='items'),
+    path('products/', product_list, name='product-list'),
+    path('products/<str:product_id>/', product_detail, name='product-detail'),
 ]

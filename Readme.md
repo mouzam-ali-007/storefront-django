@@ -1,61 +1,66 @@
- # pipenv install django
- # django-admin startproject storefront
+# Store Front API
+
+Django REST API for product CRUD backed by MongoDB.
+
+## Setup
+
+```bash
+pipenv install
+```
+
+Set MongoDB connection details if you are not using the defaults:
+
+```bash
+export MONGODB_URI="mongodb://localhost:27017/"
+export MONGODB_NAME="storefront"
+export MONGODB_PRODUCTS_COLLECTION="products"
+```
+
+## Run
+
+```bash
+pipenv run python manage.py runserver
+```
+
+Or activate the environment first:
+
+```bash
+pipenv shell
+python manage.py runserver
+```
+
+## Product endpoints
+
+- `GET /api/products/` - list products
+- `POST /api/products/` - create a product
+- `GET /api/products/<id>/` - get one product
+- `PUT /api/products/<id>/` - replace a product
+- `PATCH /api/products/<id>/` - update part of a product
+- `DELETE /api/products/<id>/` - delete a product
+
+Example body:
+
+```json
+{
+  "name": "T-Shirt",
+  "price": "19.99",
+  "description": "Cotton crew neck"
+}
+```
 
 
-#  django-admin --version
-
-# which python
-
-# python3 -m venv venv
-# source venv/bin/activate   
-  
- pip install
-
-
- # App Running 
-
- # http://127.0.0.1:8000/api/items/
+GET /api/products/
+POST /api/products/
+GET /api/products/<id>/
+PUT /api/products/<id>/
+PATCH /api/products/<id>/
+DELETE /api/products/<id>/
 
 
 The most important relationship is:
 
-
- URL → View → Serializer → Model → Database
+URL → View → Serializer → Model → Database
 
 And for database structure:
 
  Model → Migration → Database table
-
-
- store-front/
-│
-├── manage.py
-├── db.sqlite3
-│
-├── store_front/
-│   ├── __init__.py
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-│
-└── products/
-    ├── migrations/
-    │   ├── __init__.py
-    │   └── 0001_initial.py
-    │
-    ├── __init__.py
-    ├── admin.py
-    ├── apps.py
-    ├── models.py
-    ├── serializers.py
-    ├── views.py
-    ├── urls.py
-    └── tests.py
-
-
-python3 manage.py runserver
-python3 manage.py makemigrations
-python3 manage.py migrate
-python3 manage.py createsuperuser
-python3 manage.py startapp products
